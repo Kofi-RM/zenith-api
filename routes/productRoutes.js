@@ -9,11 +9,9 @@ const router = express.Router();
 */
 router.post("/", async (req, res) => {
   try {
-    const product = new Product(req.body);
+  const savedProducts = await Product.insertMany(req.body);
 
-    const savedProduct = await product.save();
-
-    res.status(201).json(savedProduct);
+    res.status(201).json(savedProducts);
   } catch (error) {
     res.status(400).json({
       message: error.message,
