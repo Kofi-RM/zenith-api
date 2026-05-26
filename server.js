@@ -5,7 +5,7 @@ require("dotenv").config()
 const PORT = process.env.PORT
 const connection = require("./db/connection")
 
-app.use(express())
+app.use(express.json())
 
 app.use("/api/product", productRoutes)
 app.get("/", (req, res) => {
